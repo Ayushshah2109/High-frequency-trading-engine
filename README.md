@@ -1,26 +1,83 @@
-# High-Frequency Trading Engine Simulation
+# Matching Engine
 
-A multi-threaded order book simulation written in C++ that mimics the core logic of a high-frequency trading (HFT) matching engine. This project demonstrates low-latency order matching, thread safety, and market simulation.
+A limit order book and matching engine built in C++ for learning systems programming and HFT concepts.
 
-## 🚀 Key Features
-* **High Performance:** Capable of processing over **700,000 orders per second**.
-* **Concurrency:** Uses `std::thread` to simulate simultaneous buying and selling agents.
-* **Thread Safety:** Implements `std::mutex` and `std::lock_guard` to prevent race conditions during order book updates.
-* **Market Analysis:** Calculates real-time Bid-Ask spread and market snapshots.
+## Features
 
-## 📊 Performance Benchmarks
-* **Total Executed Volume:** 67,100 units
-* **Time Taken:** ~27,100 microseconds
-* **Throughput:** ~738,007 orders/second (on local machine)
+- **Limit orders** with price-time priority matching
+- **Market orders** that match immediately against resting orders
+- **Order cancellation**
+- **Order book visualization** (best bid/ask, spread, depth)
+- **Benchmark suite** for measuring throughput and latency
 
-## 🛠️ Tech Stack
-* **Language:** C++ (C++17 Standard)
-* **Libraries:** `thread`, `mutex`, `vector`, `chrono`
+## Setup (macOS) - just skip to the build if you're on linux
 
-## 💻 How to Run
-To compile and run this project, you need a C++ compiler that supports C++11 or later (e.g., GCC, Clang).
+### Prerequisites
 
-**Using Terminal (Linux/Mac/WSL):**
+You need a C++ compiler and CMake. Install via Homebrew:
+
 ```bash
-g++ -std=c++17 -pthread main.cpp -o trading_engine
-./trading_engine
+# Install Homebrew if you don't have it
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Install build tools
+brew install cmake
+```
+
+You also need Xcode Command Line Tools (for the C++ compiler):
+
+```bash
+xcode-select --install
+```
+
+### Build
+
+```bash
+# From the project root directory
+mkdir build
+cd build
+cmake ..
+make
+```
+
+### Run
+
+```bash
+# Run the demo
+./matching_engine
+
+# Run the tests
+./tests
+
+# Run the benchmark
+./benchmark
+```
+
+## Project Structure
+
+```
+matching-engine/
+├── CMakeLists.txt           # Build configuration
+├── include/                 # Header files
+│   ├── Types.h              # Common types (Price, Quantity, Side, etc.)
+│   ├── Order.h              # Order struct
+│   ├── Trade.h              # Trade struct
+│   ├── OrderBook.h          # Order book (the core data structure)
+│   └── MatchingEngine.h     # Engine (main interface)
+├── src/                     # Implementation files
+│   ├── main.cpp             # Demo program
+│   ├── benchmark.cpp        # Performance benchmarking
+│   ├── OrderBook.cpp        # Order book implementation
+│   └── MatchingEngine.cpp   # Engine implementation
+├── tests/                   # Tests
+│   └── test_matching.cpp    # Correctness tests
+└── data/                    # Historical data for replay (future)
+```
+
+## Roadmap
+
+- [x] v1: Basic matching engine with limit/market orders
+- [ ] v2: CSV replay of historical order data
+- [ ] v3: Performance optimization (memory pools, cache-friendly structures)
+- [ ] v4: Multithreading with lock-free queues
+- [ ] v5: Network layer (TCP/UDP order submission)
