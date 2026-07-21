@@ -1,5 +1,10 @@
-build/
-build/
-build-*/
+# Compiled runnables
+main_demo
+test_race
+*.out
+*.exe
 *.o
-build
+
+# OS generated junk files
+*.Identifier
+.DS_Store
